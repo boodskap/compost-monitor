@@ -29,7 +29,7 @@ flowchart LR
 
 ## Contents
 
-[How it works](#how-it-works) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [In the heap](#in-the-heap) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it works](#how-it-works) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [In the heap](#in-the-heap) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it works
 
@@ -123,6 +123,46 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 5. Now connect the 4.7 kΩ resistor, the probe and the rest.
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. Some probes have other wire colors, so check the seller's page.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change. The probe plugs in.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schematic](hardware/pcb/fabrication/compost_monitor_schematic.pdf), [the files for the board maker](hardware/pcb/fabrication/compost_monitor_gerbers.zip), [the parts list](hardware/pcb/fabrication/compost_monitor_parts_list.csv) and the placement file. Order 2 layers, 1.6 mm, with a lead-free finish. Fill in the shop's part numbers yourself, and check each part's direction in the maker's preview. The board and its small parts are not in the cost table above, because we have not asked for prices.
+
+**What differs from the wiring above**
+
+- The board has a transistor (Q1) that protects the XIAO from a reversed battery. Check the plug with a meter all the same.
+- The XIAO's D0 does not reach the radio board, so there is no pin to cut. The 4.7 kΩ resistor is on the board (R2). Never plug the two radio boards onto each other here.
+- Small capacitors sit at the radio board and at the probe's plug.
+
+| Plug | Type | Wires |
+|---|---|---|
+| BATTERY | JST PH, 2 pins | + and − of the cell. The plug pair in the parts list above is another type |
+| SOLAR | JST XH, 2 pins | + and − of the panel |
+| HEAT SW | JST XH, 3 pins | Heat switch on the outer two, either way round |
+| PROBE | JST XH, 4 pins | V to VDD (usually red), D to data (usually yellow), G to GND (usually black). The fourth stays empty |
+
+**Building it**
+
+1. Solder the small parts, or have the board maker do it, then the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Plus and minus are marked on the XIAO and on the board. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and the two wires.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. **Cut every pin and wire below the board to 2 mm or less.** Two of the tray's steel screws are right under the board, with only about 0.3 mm to spare.
+5. Lead the probe's wires through the pipe socket and the case base first, and fit the plug to them afterwards. It does not go through the hole.
+6. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+7. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
+
+When the tray is screwed down, **stick insulating (Kapton) tape over its three screw heads**. Then lay the board on the tray on 2.5 mm foam tape that does not conduct, and hold it with the tray's cable ties. Put no screws there, because the battery is right below. Coil the spare cable beside the board.
+
+The board needs the hood from this repository in its present height (38.4 mm as printed). The first one, from before 11 PM India time on 25 December 2026, was 3 mm lower. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
 
 ## Loading the firmware
 
@@ -263,7 +303,9 @@ This design is free to take and improve. What we would do next:
 - Put two or three sensors along the pipe, to show the heat at several depths.
 - Learn each heap's own pattern in place of fixed limits, and tell "too hot" and "turn it" apart with their own names.
 - Add oxygen or moisture, which say more about why a heap has cooled.
-- Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
+- Have the circuit board reviewed, made and tested. The step after that is one board with its own certified radio module.
+- Seal the case with a gasket and a vent.
+- Protect the probe's line against static from the long cable.
 - Give every unit its own radio key at the factory.
 
 **Standards and approvals to look at** (named as a starting point, we have not checked the design against them)
@@ -280,9 +322,10 @@ This design is free to take and improve. What we would do next:
 | [`firmware/compost_monitor`](firmware/compost_monitor) | The program. `compost_monitor.ino` and `compost_logic.h` are about compost. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the design's source |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, schematic |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
 ## License
 
-[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib) and [OneWire](https://github.com/PaulStoffregen/OneWire), which have MIT-style licenses too.
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib) and [OneWire](https://github.com/PaulStoffregen/OneWire), which have MIT-style licenses too. The 3D models of standard parts in the circuit board's STEP file come from [KiCad's library](https://gitlab.com/kicad/libraries/kicad-packages3D) (CC BY-SA 4.0, with an exception for designs).
