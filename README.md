@@ -142,6 +142,7 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schem
 - The board has a transistor (Q1) that protects the XIAO from a reversed battery. Check the plug with a meter all the same.
 - The XIAO's D0 does not reach the radio board, so there is no pin to cut. The 4.7 kΩ resistor is on the board (R2). Never plug the two radio boards onto each other here.
 - Small capacitors sit at the radio board and at the probe's plug.
+- A surge protection chip (U3, USBLC6-2SC6) sits right at the probe's plug. It is meant to take static and the spikes that distant lightning puts on the cable. It does not help against a direct or near strike. Behind it are 47 Ω in the probe's supply (R4) and 100 Ω in its data line (R3). The hand wiring does not have it.
 
 | Plug | Type | Wires |
 |---|---|---|
@@ -315,7 +316,7 @@ This design is free to take and improve. What we would do next:
 - Add oxygen or moisture, which say more about why a heap has cooled.
 - Have the circuit board reviewed, made and tested. The step after that is one board with its own certified radio module.
 - Seal the case with a gasket and a vent.
-- Protect the probe's line against static from the long cable.
+- Test the protection of the probe's line against static from the long cable (U3 on the circuit board).
 - Give every unit its own radio key at the factory.
 
 **Standards and approvals to look at** (named as a starting point, we have not checked the design against them)
