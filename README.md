@@ -114,7 +114,15 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | Probe data, usually yellow | D0 |
 | 4.7 kΩ resistor | Between D0 and 3V3 |
 
-The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. Some probes have other wire colors, so check the seller's page.
+**Cut pin D0 before you join the two boards.** By Seeed's board files, the radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. Pressing that button would cut off the probe's reading. We have not measured this on a real board.
+
+1. Hold the XIAO with its USB socket at the top. D0 is the first pin on the left. Cut it flush with its black strip, so that it cannot enter the radio board. If the strip is not soldered yet, pull that one pin out of it instead.
+2. Solder the battery lead to the BAT pads under the XIAO, because the radio board covers them later.
+3. Solder the wire for D0 to the XIAO itself, and join the boards.
+4. Check with a meter, with no battery, no USB and nothing else on that wire yet: there must **not** be about 10 kΩ between D0 and 3V3. If there is, the pin still touches the radio board.
+5. Now connect the 4.7 kΩ resistor, the probe and the rest.
+
+The radio board uses D1 to D5 and D8 to D10, so leave those free. Some probes have other wire colors, so check the seller's page.
 
 ## Loading the firmware
 
