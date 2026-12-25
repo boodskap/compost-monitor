@@ -29,7 +29,7 @@ flowchart LR
 
 ## Contents
 
-[How it works](#how-it-works) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [In the heap](#in-the-heap) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it works](#how-it-works) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [In the heap](#in-the-heap) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [Packaging](#packaging) · [To make this a product](#to-make-this-a-product)
 
 ## How it works
 
@@ -289,6 +289,12 @@ Settings can be changed with a downlink on port 1. The monitor takes it after it
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the compost monitor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 645 x 135 x 130 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 This design is free to take and improve. What we would do next:
@@ -329,6 +335,7 @@ This design is free to take and improve. What we would do next:
 | [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad project, files for the board maker, schematic |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
