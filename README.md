@@ -1,0 +1,273 @@
+# Compost Monitor
+
+A small solar thermometer for a compost heap or bin that you can print and build yourself. A pipe holds its probe in the hot core, and the electronics stay outside in the air. It tells you when the heap is too hot, and when it has cooled and wants turning. It reports by LoRa to a [home receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway.
+
+![The compost monitor in a heap, with the probe in the hot core](docs/images/hero.png)
+
+> [!IMPORTANT]
+> This is a proof of concept. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired, run on a real board or put in compost yet. Have someone qualified check the design and the wiring before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+
+## What it does
+
+- **Shows the core temperature** every half hour, and the highest of the last 24 hours.
+- **Says when to turn the heap.** Once a heap has been working and then cools below 40 °C, you get a warning. It ends when the heap warms up again, or after three days if it does not.
+- **Warns when it is too hot**, above 65 °C, because heat like that harms the microbes that do the work.
+- **Is made for hot, wet compost.** The probe stands dry inside a hot-water pipe with a cemented cap. No metal and no electronics touch the compost.
+- **Says when the probe fails**, and never sends a made-up temperature.
+- **Runs on sunlight.** A 68 × 37 mm solar panel charges a 500 mAh lithium battery inside.
+- **Works with the home receiver or LoRaWAN.** You can switch it later without opening it. Either way, the readings can go on to [Boodskap](https://boodskap.io), an IoT platform.
+
+```mermaid
+flowchart LR
+  P[Probe in the heap] -- cable in the pipe --> A[Solar case]
+  A -- LoRa --> R[Home receiver]
+  A -. or LoRaWAN .-> G[Gateway and network server]
+  R --> D[Display and web page]
+  R -- home Wi-Fi --> S[Boodskap]
+  G --> S
+```
+
+## Contents
+
+[How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [In the heap](#in-the-heap) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+
+## How it works
+
+![Section through the monitor with its parts named](docs/images/inside.png)
+
+Compost is hot, wet and slightly corrosive, and cheap probes often leak where the cable enters the steel. So the probe never meets it. It stands inside a length of **CPVC hot-water pipe**, closed at the bottom with a bought cap and solvent cement. That joint keeps the water out. The printed tip only parts the compost, so a crack in it does no harm.
+
+The probe can be drawn out and replaced. The plastic makes it follow slowly, which does not matter here, because a heap changes over hours.
+
+A new heap is cool, and that is no reason for a warning. So the monitor first waits until the core has stayed at least 5 °C above the lower limit for six hours. Only then does it count as working, and only a working heap can get the "cooled" warning.
+
+## Parts and cost
+
+The electronics cost about **₹2,040**, plus about ₹830 for the pipe, printing and assembly, so about **₹2,870** in all. Prices are before delivery, seen in December 2026, so check them before you order. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves up to 32 sensors.
+
+| Part | Qty | About ₹ |
+|---|---|---|
+| **Electronics** | | **2,042** |
+| Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
+| DS18B20 waterproof probe, 6 × 50 mm steel tip, 1 m cable ([Robocraze](https://robocraze.com/products/ds18b20-waterproof-digital-thermometer-sensor-probe)). Other brands cost up to ₹350 | 1 | 64 |
+| LiPo cell 503035, 3.7 V 500 mAh, with protection board (price of a similar cell) | 1 | 299 |
+| JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
+| Solar panel, 5 V 60 mA, 68 × 37 mm ([iFuture](https://ifuturetech.org/product/0-3w-5v-60ma-solar-panel-with-wire/)) | 1 | 75 |
+| KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 1 | 25 |
+| 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
+| 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
+| 4.7 kΩ resistor | 1 | 3 (est.) |
+| **Pipe, printing and assembly** | | **about 830 (mostly est.)** |
+| CPVC hot-water pipe, 15 mm (½ inch), SDR 11, IS 15778. You need 500 mm, but shops usually sell 3 m, enough for five or six monitors | 1 | 180 |
+| CPVC end cap for it ([Industrybuying](https://www.industrybuying.com/astral-FAM125650/), sold in packs; a plumbing shop sells one) | 1 | 13 |
+| CPVC solvent cement, smallest tin | 1 | 60 |
+| ASA filament, about 115 g | | 125 |
+| Clear two-part epoxy, 26 g ([Paint N Hardware](https://paintnhardware.com/epoxy-adhesives/950-araldite-klear-26g.html)) | 1 | 135 |
+| Stainless screws, M2.5 × 10 mm: 4 countersunk and 9 pan head. M2.5 × 12 mm countersunk with nuts: 4 | | 120 |
+| Neutral-cure silicone, foam tape, cable ties, thin wire | | 200 |
+
+Ask for **CPVC**, which is cream-coloured and made for hot water. Ordinary white or grey uPVC pipe goes soft in a hot heap.
+
+## Printing
+
+Print [`00_fit_gauge_print_first.stl`](hardware/stl/00_fit_gauge_print_first.stl) before anything else. The pipe should slip through the small hole and the cap through the large one, both with a little play. The pipe's size, 15.8 to 16.0 mm, comes from the Indian standard. **The cap's 21.5 mm is our guess**, and caps differ between makers. If yours does not fit, set `d` in [`cap.part.txt`](hardware/source/cap.part.txt), and the tip follows.
+
+The files in [`hardware/stl`](hardware/stl) already lie the right way up, and nothing needs supports. [`all_printed_parts.3mf`](hardware/all_printed_parts.3mf) holds a whole set, without the gauge.
+
+| File | Copies | Walls, infill | |
+|---|---|---|---|
+| `pipe_socket` | 1 | 6, 60% | Holds the pipe under the case |
+| `probe_tip` | 1 | solid | Stands on its narrow open end, so give it a brim |
+| `steam_collar` | 1 | 4, 30% | Slides on the pipe |
+| `case_base`, `sunshade` | 1 each | 4, 30% | The solar case, shared with other sensors |
+| `hood` | 1 | 4, 20% | |
+| `tray` | 1 | 3, 40% | |
+| `spacer_print_4` | 4 | solid | |
+| `wire_sleeve` | 1 | solid | |
+
+Use **ASA** with a 0.4 mm nozzle and 0.2 mm layers. It stands the sun, and it stays firm at the heat of a heap. PETG gets soft at about 80 °C, which is too close for the tip, and PLA fails much earlier. For changes there are [a STEP file](hardware/compost_monitor.step) and the [parametric source](hardware/source).
+
+## Wiring
+
+The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
+
+![Wiring diagram with every part named](docs/images/wiring.png)
+
+| From | To |
+|---|---|
+| Panel + | Heat switch, first leg |
+| Heat switch, second leg | 1N5819, plain end |
+| Heat switch, second leg | 1N4733A zener, striped end |
+| 1N5819, striped end | XIAO 5V |
+| 1N4733A zener, plain end | GND |
+| Panel − | GND |
+| Battery +, through the plug | XIAO BAT+ pad |
+| Battery −, through the plug | XIAO BAT− pad |
+| Probe VDD, usually red | XIAO 3V3 |
+| Probe GND, usually black | GND |
+| Probe data, usually yellow | D0 |
+| 4.7 kΩ resistor | Between D0 and 3V3 |
+
+The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. Some probes have other wire colors, so check the seller's page.
+
+## Loading the firmware
+
+The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
+
+1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
+2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0** and **OneWire**.
+3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/compost_monitor/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
+   ```sh
+   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
+   ```
+4. Open `firmware/compost_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+
+Every sensor gets this same program: each one takes its own number from its chip. The receiver needs its version from December 2026 or later to show this monitor's names.
+
+## Assembly
+
+Test everything on the table first: with the probe in your hand, the receiver should show it getting warmer. Then build it.
+
+**The pipe**
+
+1. Cut 500 mm of pipe square, and clean the edges inside and out. For a deeper or shallower heap, any length from 300 to 700 mm works with the probe's 1 m cable.
+2. Slide the **steam collar** on now, wide side toward the cap. It does not pass over the cap or the socket later.
+3. Cement the **cap** on as the cement's tin says. Work in fresh air, away from flames, with gloves. Let it cure for a day.
+4. **Test the seal.** Stand the capped end in a bucket of hot tap water for an hour, with the open end in the air. Dry the outside, then push a strip of tissue down to the bottom. If it comes up damp, cut the end off and start again.
+5. Glue the **printed tip** over the cap with epoxy.
+6. Glue the open end into the **pipe socket** with epoxy, right up to its stop. Keep glue out of the cable's hole. When it has cured, drill the pipe 2.1 mm through the two small holes in the socket, and drive an M2.5 × 10 mm screw into each. They hold the pipe if the glue ever lets go.
+
+**The case**
+
+7. Lower the probe through the hole in the top of the socket until its steel stands on the bottom of the pipe. Close the hole around the cable with a plug of foam and a little silicone, so that no damp air moves up into the case. Lead the wires up through the case base.
+8. Put a ring of silicone on the socket's plate, and screw the case base to it with four countersunk M2.5 × 10 mm screws from below.
+9. Tape the battery to the base with the heat switch touching it, then screw the tray over them.
+10. Strap the boards to the tray and finish the wiring. Coil the spare cable beside them. Stick the antenna flat inside the hood's long wall.
+11. Screw the sunshade to the hood through the spacers, with the M2.5 × 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
+12. Plug in the battery and close the hood with four screws.
+
+## In the heap
+
+- **Make the hole first**, with a rod or a garden stake. Then push the monitor in **by its pipe, never by the case**.
+- Aim for the middle of the heap. With the 500 mm pipe the tip sits about 38 cm deep, and the case about 15 cm above the heap.
+- Let the collar lie on the heap. It turns steam away from the case, and it sinks along as the heap settles.
+- **In a bin with a lid**, drill a 30 mm hole. The tip goes through it, and the collar covers it.
+- Turn the panel toward the midday sun. Under a tree or a roof the panel gives little, so plan to charge by USB now and then.
+- Take it out before you turn the heap. Pull at the pipe. The part that was in the heap is hot and dirty, so wear gloves.
+
+Leave it two hours before you trust the reading.
+
+## Setting it up
+
+1. Set up the [LoRa Receiver](https://github.com/boodskap/lora-receiver) and open its web page. The monitor has its own card there.
+2. Open the card's settings and give it a name. These settings belong to the monitor:
+
+| Setting | At first | What it does |
+|---|---|---|
+| **Too warm above** (`high_c`) | 65 °C | Warns above this. 125 turns it off |
+| **Too cold below** (`low_c`) | 40 °C | A heap that was working and falls below this wants turning. −40 turns it off |
+| **Warn after** (`alarm_delay_min`) | 120 minutes | It must last this long first, 1 to 720 |
+| **Time between readings** (`period_s`) | 1800 s | How often it measures and reports |
+
+These limits are a starting point. [Cornell's fact sheet](https://compost.css.cornell.edu/Factsheets/FS5.html) puts the fastest decomposition at 32 to 60 °C, and says that most microbes cannot survive above 60 °C. A small heap may never get past 45 °C and still make good compost. Then set the lower limit to 30.
+
+It reports:
+
+| Name | Meaning |
+|---|---|
+| `temperature_c` | The core of the heap |
+| `alarm` | yes when it is too hot, or when it has cooled and wants turning. The temperature shows which |
+| `sensor_fault` | yes when the probe does not answer. The temperature is then left out |
+| `warmest_c` | The highest of the last 24 hours |
+| `battery_mv`, `charging`, `battery_low` | Its battery |
+
+The receiver can pass these on to Boodskap, where each becomes a Signal. Its README says how.
+
+### Settings over USB
+
+Connect the sensor by USB and open the Arduino IDE's Serial Monitor at any speed, with line ending "New Line". Type `help` for the commands and `show` for the settings, for example `set low_c 35`. Close the Serial Monitor and the sensor starts again with them. After any restart it has to see six warm hours again before it can say that the heap has cooled.
+
+## Using a LoRaWAN gateway
+
+You need a LoRaWAN gateway in range and a network server, such as The Things Stack or ChirpStack 4. The home receiver is not a LoRaWAN gateway. The firmware is set to India's IN865 band. For another country, change `LORAWAN_REGION` in `config.h`, and check that your antenna and the home receiver's frequency are allowed there.
+
+1. Connect the sensor by USB as [above](#settings-over-usb) and type `show` to see its DevEUI. Register it on your network server as an OTAA device, Class A, LoRaWAN 1.0.4 with regional parameters RP002-1.0.4, and then type:
+   ```
+   joineui 0000000000000000
+   appkey  <the 32 digits from the network server>
+   link lorawan
+   ```
+2. Paste [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) into the network server, for uplinks and downlinks. It gives the same names as the table above.
+3. To pass readings on to Boodskap, follow the LoRaWAN steps in your Boodskap Space.
+
+A sensor that has its keys can also be moved from the receiver's web page. If it cannot join in six tries, it comes back to the receiver by itself.
+
+Settings can be changed with a downlink on port 1. The monitor takes it after its next reading.
+
+| JSON, with the formatter | Bytes | What it does |
+|---|---|---|
+| `{"high_c": 70}` | `00 26 8C 01` | Too hot above 70 °C |
+| `{"low_c": 35}` | `00 27 46` | Wants turning below 35 °C |
+| `{"alarm_delay_min": 240}` | `00 1A E0 03` | Warn after four hours |
+| `{"period_minutes": 60}` | `00 01 A0 38` | Minutes between readings, 1 to 720 |
+| `{"link": "receiver"}` | `02` | Go back to the home receiver |
+
+## Battery life
+
+**This is an estimate. Nothing has been measured.** With the home receiver and a report every half hour, the monitor should use about 3 mAh a day, nearly all of it for the radio board. A measurement takes 1.5 mA for less than half a second. A 500 mAh cell would then last **several months without sun**. LoRaWAN over a long distance uses more. Below 3.55 V it reports only once an hour, and below 3.3 V it stops until it is charged.
+
+## Limits and cautions
+
+- **Not a fire alarm.** Very large or dry heaps can heat up until they smoulder. This measures one spot, and only every half hour.
+- **Not proof that compost is hygienic.** Rules on killing germs and weed seeds ask for a certain heat over days, everywhere in the heap. One probe cannot show that.
+- **One spot only.** A heap can be 20 °C cooler a hand's width away.
+- **Accuracy.** The DS18B20's maker states ±0.5 °C from −10 to 85 °C. Many probes sold cheaply hold copies of the chip. Check yours in melting ice, which should read about 0 °C. The pipe leads a little heat upward, so in a shallow heap it may read low.
+- **The epoxy on the tip** may soften in the hottest heaps. If the tip comes off, the pipe should stay tight, but look for the tip in the compost.
+- **Strength.** In a computer estimate, a sideways knock of 20 N on the case took the pipe to about a quarter of its breaking strength, and the printed socket to far less. That was at normal temperature, and CPVC is weaker when hot. Do not lean on it.
+- **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch acts only on solar charging, not on USB charging. With the hood off for USB, keep it dry.
+- **The case** sheds rain but is not sealed against standing water. Do not bury it, and do not hose it.
+- **Cooled warnings and restarts.** The monitor forgets that the heap was working when it restarts.
+- **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but anybody in range can read them. LoRaWAN encrypts them.
+- **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
+
+## To make this a product
+
+This design is free to take and improve. What we would do next:
+
+**Test what is untested**
+
+- Three months in a working heap, then open the pipe and look for damp and attack on the plastic.
+- The reading against a calibrated thermometer beside it, at several depths.
+- Pushing it in and pulling it out a hundred times.
+- How warm the case gets above a steaming heap in the sun, and whether damp collects in it.
+- Radio range, battery life, rain tightness and the heat switch on real units.
+
+**Improve**
+
+- Mould the pipe, cap and tip as one part, or use a stainless steel tube, which reacts faster and lasts longer.
+- Put two or three sensors along the pipe, to show the heat at several depths.
+- Learn each heap's own pattern in place of fixed limits, and tell "too hot" and "turn it" apart with their own names.
+- Add oxygen or moisture, which say more about why a heap has cooled.
+- Replace the hand wiring with one circuit board, and seal the case with a gasket and a vent.
+- Give every unit its own radio key at the factory.
+
+**Standards and approvals to look at** (named as a starting point, we have not checked the design against them)
+
+- Compost: the time and temperature rules where it is sold, such as 40 CFR Part 503 in the United States, if the readings are to be used as a record.
+- Radio: equipment type approval (WPC ETA) in India, CE under the Radio Equipment Directive in Europe, FCC in the United States.
+- Battery: IEC 62133-2 (IS 16046 in India) and UN 38.3 for transport.
+- Case: IEC 60529 for the IP rating.
+
+## In this repository
+
+| Folder | What is in it |
+|---|---|
+| [`firmware/compost_monitor`](firmware/compost_monitor) | The program. `compost_monitor.ino` and `compost_logic.h` are about compost. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
+| [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the design's source |
+| [`docs`](docs) | Wiring diagram and pictures |
+| [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+
+## License
+
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib) and [OneWire](https://github.com/PaulStoffregen/OneWire), which have MIT-style licenses too.

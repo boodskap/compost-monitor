@@ -1,0 +1,18 @@
+partdown 3
+part "Pipe end cap" {
+  use pipe = part("pipe.part")
+  bought
+  designation "CPVC end cap, 15 mm (1/2 inch), solvent cemented"
+  material "CPVC" (density: 1520 kg/m3, modulus: 2.9 GPa, yield: 50 MPa, ultimate: 55 MPa)
+  color "#d8c998"
+  // rough: caps differ between makers, so measure yours and set these
+  param d = 21.5 mm in 18..30 mm "Outside diameter"
+  param length = 17 mm in 12..30 mm "Length"
+  param end_t = 3.5 mm in 2..6 mm "Thickness of the closed end"
+  // Closed end down. This and the cement are what keep the water out
+  sketch plan on xy(-end_t) { disc = circle(d: d) }
+  body = extrude(plan, length)
+  sketch socket_plan on body.top { socket = circle(d: pipe.d) }
+  socket = cut(socket_plan, depth: length - end_t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

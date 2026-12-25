@@ -1,0 +1,39 @@
+partdown 3
+part "Pipe socket" {
+  use base = part("base.part")
+  use pipe = part("pipe.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f7f4a"
+  made by print(walls: 6, infill: 60)
+  or made by print(walls: 6, infill: 60), material "PETG"
+  param plate_t = 5 mm in 4..8 mm "Plate thickness"
+  param deep = 40 mm in 30..60 mm "Depth of the socket"
+  param play = 0.4 mm in 0.2..0.8 mm "Play around the pipe"
+  param wall = 5 mm in 4..7 mm "Wall around the pipe"
+
+  // Plate that bolts under the housing
+  sketch plate_plan on xy(-plate_t) { outline = rect(base.length, base.width, corner: 8 mm) }
+  plate = extrude(plate_plan, plate_t)
+  // Socket that the pipe is glued into
+  sketch tube_plan on plate.bottom { tube = circle(d: pipe.d + play + 2 * wall) }
+  tube = extrude(tube_plan, deep)
+  // Flare that carries the bending into the plate. It stays clear of the screws
+  root = fillet(edges(plate.bottom, tube, concave), 5 mm)
+  // Rain drips off here instead of creeping along to the pipe
+  drip_edge = chamfer(edges(plate.bottom, plate.sides), 1.2 mm)
+  // Bore for the pipe. The plate is its stop
+  sketch bore_plan on tube.bottom { bore = circle(d: pipe.d + play) }
+  bore = cut(bore_plan, depth: deep)
+  lead_in = chamfer(edges(bore.walls, tube.bottom), 1 mm)
+  // Way up for the probe's cable
+  cable_way = hole(plate.top, at: [0, 0], d: 7 mm)
+  // Two M2.5 x 10 screws through the wall stop the pipe from pulling out if the glue lets go
+  sketch lock_plan on xz { screw = circle(d: 2.1 mm, center: [0, -plate_t - deep * 0.6]) }
+  lock_screws = cut(lock_plan)
+  // Standard mount: M2.5 x 10 countersunk screws come up into the base
+  mount = hole(plate.bottom, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, countersink_d: 5.4 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pipe_top = place(origin: [0, 0, -plate_t], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [28 mm, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Probe tip" {
+  use cap = part("cap.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f7f4a"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG", warning "PETG softens in the hottest heaps"
+  param play = 0.6 mm in 0.3..1.2 mm "Room for glue around the cap"
+  param nose = 30 mm in 20..50 mm "Length of the taper"
+  param cover = 14 mm in 8..25 mm "How far it covers the cap"
+  let bore_r = (cap.d + play) / 2
+  let outer_r = bore_r + 2.4 mm
+  let floor_z = -cap.end_t - 0.4 mm
+  let rim = floor_z + cover
+
+  // A blunt nose that parts the compost, glued over the cap. It keeps no water out.
+  // The hollow over the cap ends in a cone, so it prints open end down without supports
+  sketch half on xz {
+    outline = polygon([[0, floor_z - bore_r], [bore_r, floor_z], [bore_r, rim], [outer_r - 1.4 mm, rim], [outer_r, rim - 1.4 mm], [outer_r, floor_z], [5 mm, floor_z - nose], [0, floor_z - nose - 2 mm]])
+  }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [(bore_r + outer_r) / 2 - 0.4 mm, 0, rim], z: [0, 0, 1])
+}

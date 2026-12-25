@@ -1,0 +1,15 @@
+partdown 3
+part "Fit gauge" {
+  use pipe = part("pipe.part")
+  use cap = part("cap.part")
+  use socket = part("pipe_socket.part")
+  use tip = part("tip.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f7f4a"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  // The pipe should go into the small hole and the cap into the large one, both with a little play
+  sketch plan on xy { outline = rect(60 mm, 32 mm, corner: 4 mm) - circle(d: pipe.d + socket.play, center: [-15 mm, 0]) - circle(d: cap.d + tip.play, center: [13 mm, 0]) }
+  body = extrude(plan, 6 mm)
+  frame print_bed = place(body.bottom, at: [0, 12 mm])
+}

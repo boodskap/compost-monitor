@@ -1,0 +1,18 @@
+partdown 3
+part "Probe pipe" {
+  bought
+  designation "CPVC hot-water pipe, 15 mm (1/2 inch) SDR 11, IS 15778, cut to {length:mm} mm"
+  material "CPVC" (density: 1520 kg/m3, modulus: 2.9 GPa, yield: 50 MPa, ultimate: 55 MPa)
+  color "#e6d9b0"
+  // Outside is 15.8 to 16.0 mm in the standard, and the wall 1.7 to 2.2 mm
+  param d = 15.9 mm in 15..23 mm "Outside diameter"
+  param wall = 1.9 mm in 1.4..3 mm "Wall"
+  param length = 500 mm in 300..900 mm "Length"
+  // Drawn hanging down from its upper end
+  sketch plan on xy { ring = circle(d: d) - circle(d: d - 2 * wall) }
+  body = extrude(plan, length, down: true)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame end = place(origin: [0, 0, -length], z: [0, 0, 1])
+  // Where the collar rests in the picture
+  frame ground = place(origin: [0, 0, -150 mm], z: [0, 0, 1])
+}
