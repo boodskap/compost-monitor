@@ -27,7 +27,8 @@ part "Pipe socket" {
   lead_in = chamfer(edges(bore.walls, tube.bottom), 1 mm)
   // Way up for the probe's cable
   cable_way = hole(plate.top, at: [0, 0], d: 7 mm)
-  // Two M2.5 x 10 screws through the wall stop the pipe from pulling out if the glue lets go
+  // Two M2.5 x 8 screws through the wall stop the pipe from pulling out if the glue lets go.
+  // Longer ones would reach into the way of the 6 mm probe
   sketch lock_plan on xz { screw = circle(d: 2.1 mm, center: [0, -plate_t - deep * 0.6]) }
   lock_screws = cut(lock_plan)
   // Standard mount: M2.5 x 10 countersunk screws come up into the base

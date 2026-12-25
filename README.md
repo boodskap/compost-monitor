@@ -63,7 +63,7 @@ The electronics cost about **₹2,040**, plus about ₹830 for the pipe, printin
 | CPVC solvent cement, smallest tin | 1 | 60 |
 | ASA filament, about 115 g | | 125 |
 | Clear two-part epoxy, 26 g ([Paint N Hardware](https://paintnhardware.com/epoxy-adhesives/950-araldite-klear-26g.html)) | 1 | 135 |
-| Stainless screws, M2.5 × 10 mm: 4 countersunk and 9 pan head. M2.5 × 12 mm countersunk with nuts: 4 | | 120 |
+| Stainless screws, M2.5 × 10 mm: 4 countersunk and 4 pan head. M2.5 × 14 mm pan head: 3, for the tray. M2.5 × 8 mm pan head: 2, for the pipe. M2.5 × 12 mm countersunk with nuts: 4 | | 120 |
 | Neutral-cure silicone, foam tape, cable ties, thin wire | | 200 |
 
 Ask for **CPVC**, which is cream-coloured and made for hot water. Ordinary white or grey uPVC pipe goes soft in a hot heap.
@@ -135,14 +135,14 @@ Test everything on the table first: with the probe in your hand, the receiver sh
 3. Cement the **cap** on as the cement's tin says. Work in fresh air, away from flames, with gloves. Let it cure for a day.
 4. **Test the seal.** Stand the capped end in a bucket of hot tap water for an hour, with the open end in the air. Dry the outside, then push a strip of tissue down to the bottom. If it comes up damp, cut the end off and start again.
 5. Glue the **printed tip** over the cap with epoxy.
-6. Glue the open end into the **pipe socket** with epoxy, right up to its stop. Keep glue out of the cable's hole. When it has cured, drill the pipe 2.1 mm through the two small holes in the socket, and drive an M2.5 × 10 mm screw into each. They hold the pipe if the glue ever lets go.
+6. Glue the open end into the **pipe socket** with epoxy, right up to its stop. Keep glue out of the cable's hole. When it has cured, drill the pipe 2.1 mm through the two small holes in the socket, and drive an M2.5 × 8 mm screw into each. They hold the pipe if the glue ever lets go. Longer screws would stick out inside, where the probe has to pass and its cable could be cut. Feel inside for sharp points and file them off.
 
 **The case**
 
 7. Lower the probe through the hole in the top of the socket until its steel stands on the bottom of the pipe. Close the hole around the cable with a plug of foam and a little silicone, so that no damp air moves up into the case. Lead the wires up through the case base.
 8. Put a ring of silicone on the socket's plate, and screw the case base to it with four countersunk M2.5 × 10 mm screws from below.
-9. Tape the battery to the base with the heat switch touching it, then screw the tray over them.
-10. Strap the boards to the tray and finish the wiring. Coil the spare cable beside them. Stick the antenna flat inside the hood's long wall.
+9. **Finish all soldering before the battery goes into the case.** Strap the boards to the tray and wire them on the table, probe included. If you have to change the plug on the cell, cut and join one wire at a time, so that its two wires can never touch.
+10. Tape the battery to the base with the heat switch touching it. Screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery. Coil the spare cable beside the boards. Stick the antenna flat inside the hood's long wall.
 11. Screw the sunshade to the hood through the spacers, with the M2.5 × 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
 12. Plug in the battery and close the hood with four screws.
 
