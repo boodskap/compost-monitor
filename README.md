@@ -144,7 +144,8 @@ Test everything on the table first: with the probe in your hand, the receiver sh
 9. **Finish all soldering before the battery goes into the case.** Strap the boards to the tray and wire them on the table, probe included. If you have to change the plug on the cell, cut and join one wire at a time, so that its two wires can never touch.
 10. Tape the battery to the base with the heat switch touching it. Screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery. Coil the spare cable beside the boards. Stick the antenna flat inside the hood's long wall.
 11. Screw the sunshade to the hood through the spacers, with the M2.5 × 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
-12. Plug in the battery and close the hood with four screws.
+12. **Check the battery's plus and minus with a meter before you plug it in.** Battery plugs are sold with either wire order, and the wire colors can mislead. Plus must meet the lead from the XIAO's BAT+ pad. The wrong way round can destroy the board and overheat the battery.
+13. Plug in the battery and close the hood with four screws.
 
 ## In the heap
 
