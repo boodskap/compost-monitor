@@ -70,7 +70,7 @@ The electronics cost about **₹2,040**, plus about ₹830 for the pipe, printin
 | ASA filament, about 115 g | | 125 |
 | Clear two-part epoxy, 26 g ([Paint N Hardware](https://paintnhardware.com/epoxy-adhesives/950-araldite-klear-26g.html)) | 1 | 135 |
 | Stainless screws, M2.5 × 10 mm: 4 countersunk and 4 pan head. M2.5 × 14 mm pan head: 3, for the tray. M2.5 × 8 mm pan head: 2, for the pipe. M2.5 × 12 mm countersunk with nuts: 4 | | 120 |
-| Neutral-cure silicone, foam tape, cable ties, thin wire | | 200 |
+| Neutral-cure silicone, foam tape, soft foam, insulating tape, cable ties, thin wire | | 200 |
 
 Ask for **CPVC**, which is cream-coloured and made for hot water. Ordinary white or grey uPVC pipe goes soft in a hot heap.
 
@@ -160,7 +160,11 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, [the schem
 6. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 7. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity, and plug it in.
 
-When the tray is screwed down, **stick insulating (Kapton) tape over its three screw heads**. Then lay the board on the tray on 2.5 mm foam tape that does not conduct, and hold it with the tray's cable ties. Put no screws there, because the battery is right below. Coil the spare cable beside the board.
+**Putting it into the case**
+
+1. When the tray is screwed down, stick insulating (Kapton) tape over its three screw heads.
+2. Lay the board on the tray on 2.5 mm foam tape that does not conduct. Put no screws there, because the battery is right below. The tray's cable tie slots do not fit this board, so leave them empty. Coil the spare cable beside the board, and hold it with tape.
+3. Stick a pad of soft foam, about 10 × 15 mm, on top of the LoRa board, away from the four sunshade nuts in the hood's roof. The closed hood then keeps the board down. By our drawing the gap to the roof is about 3.9 mm, so a 5 mm pad fits. Measure your own gap, and make the pad 1 to 1.5 mm thicker. It should touch lightly.
 
 The board needs the hood from this repository in its present height (38.4 mm as printed). The first one, from before 11 PM India time on 25 December 2026, was 3 mm lower. Measure your kit before you order: the height of the LoRa board's sockets and the length of its pins are our estimates.
 
@@ -195,8 +199,8 @@ Test everything on the table first: with the probe in your hand, the receiver sh
 
 7. Lower the probe through the hole in the top of the socket until its steel stands on the bottom of the pipe. Close the hole around the cable with a plug of foam and a little silicone, so that no damp air moves up into the case. Lead the wires up through the case base.
 8. Put a ring of silicone on the socket's plate, and screw the case base to it with four countersunk M2.5 × 10 mm screws from below.
-9. **Finish all soldering before the battery goes into the case.** Strap the boards to the tray and wire them on the table, probe included. If you have to change the plug on the cell, cut and join one wire at a time, so that its two wires can never touch.
-10. Tape the battery to the base with the heat switch touching it. Screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery. Coil the spare cable beside the boards. Stick the antenna flat inside the hood's long wall.
+9. **Finish all soldering before the battery goes into the case.** Strap the radio boards to the tray through the two cable tie slots beside them, and wire them on the table, probe included. If you have to change the plug on the cell, cut and join one wire at a time, so that its two wires can never touch.
+10. Tape the battery to the base with the heat switch touching it. Screw the tray over them with the three **M2.5 × 14 mm** screws. Shorter ones barely grip, and the boards could then shift onto the battery. Coil the spare cable beside the boards and hold it with foam tape. The other two tie slots, at the cable's end of the tray, are blocked by the battery bay, so leave them empty. Stick the antenna flat inside the hood's long wall.
 11. Screw the sunshade to the hood through the spacers, with the M2.5 × 12 mm screws and nuts, bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
 12. **Check the battery's plus and minus with a meter before you plug it in.** Battery plugs are sold with either wire order, and the wire colors can mislead. Plus must meet the lead from the XIAO's BAT+ pad. The wrong way round can destroy the board and overheat the battery.
 13. Plug in the battery and close the hood with four screws.
