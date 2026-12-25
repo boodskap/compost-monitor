@@ -29,17 +29,23 @@ flowchart LR
 
 ## Contents
 
-[How it works](#how-it-works) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [In the heap](#in-the-heap) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it works](#how-it-works) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [In the heap](#in-the-heap) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it works
-
-![Section through the monitor with its parts named](docs/images/inside.png)
 
 Compost is hot, wet and slightly corrosive, and cheap probes often leak where the cable enters the steel. So the probe never meets it. It stands inside a length of **CPVC hot-water pipe**, closed at the bottom with a bought cap and solvent cement. That joint keeps the water out. The printed tip only parts the compost, so a crack in it does no harm.
 
 The probe can be drawn out and replaced. The plastic makes it follow slowly, which does not matter here, because a heap changes over hours.
 
 A new heap is cool, and that is no reason for a warning. So the monitor first waits until the core has stayed at least 5 °C above the lower limit for six hours. Only then does it count as working, and only a working heap can get the "cooled" warning.
+
+## How it fits together
+
+![Cutaway of the compost monitor in a heap, with its parts named](docs/images/cutaway.png)
+
+![Exploded view of the compost monitor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model, with the pipe at 300 mm instead of 500 mm so that everything fits. The probe's cable, the wires and the screws are left out, and small details on the bought boards are simplified.
 
 ## Parts and cost
 

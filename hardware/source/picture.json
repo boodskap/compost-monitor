@@ -1,0 +1,204 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "tray": "teal",
+  "socket": "blue",
+  "tip": "blue",
+  "collar": "blue",
+  "pipe": "cream",
+  "cap": "cream",
+  "probe": "steel",
+  "heat_switch": "black"
+ },
+ "hide": [],
+ "cutaway": {
+  "cut": [
+   "base",
+   "hood",
+   "shade",
+   "socket",
+   "pipe",
+   "cap",
+   "tip",
+   "collar",
+   "heap",
+   "tray"
+  ],
+  "view": [
+   0.12,
+   -1,
+   0.22
+  ],
+  "scene": [
+   {
+    "name": "heap",
+    "cylinder": [
+     120,
+     200
+    ],
+    "at": [
+     0,
+     0,
+     -255
+    ],
+    "look": "soil",
+    "holes": [
+     {
+      "at": [
+       0,
+       0,
+       -220
+      ],
+      "radius": 8.4,
+      "length": 180
+     },
+     {
+      "at": [
+       0,
+       0,
+       -318
+      ],
+      "radius": 13.7,
+      "length": 47
+     }
+    ]
+   }
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the temperature"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray"
+   ],
+   "hood": [
+    "Printed hood",
+    "sheds rain"
+   ],
+   "socket": [
+    "Pipe socket",
+    "holds the pipe"
+   ],
+   "collar": [
+    "Loose collar",
+    "turns steam and rain aside"
+   ],
+   "pipe": [
+    "CPVC hot-water pipe",
+    "dry inside"
+   ],
+   "heap": [
+    "Compost heap",
+    "hot and wet"
+   ],
+   "probe": [
+    "Temperature probe",
+    "stands in the hot core"
+   ],
+   "cap": [
+    "Cemented cap",
+    "seals the pipe"
+   ],
+   "tip": [
+    "Printed tip",
+    "parts the compost"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   "radio",
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "socket",
+   "collar",
+   "probe",
+   "pipe",
+   "cap",
+   "tip"
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers",
+    "printed, air gap for cooling"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "503035, 500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Case base",
+    "printed"
+   ],
+   "socket": [
+    "Pipe socket",
+    "printed"
+   ],
+   "collar": [
+    "Steam collar",
+    "printed, slides on the pipe"
+   ],
+   "probe": [
+    "Temperature probe",
+    "DS18B20, 1 m cable"
+   ],
+   "pipe": [
+    "Hot-water pipe",
+    "CPVC, 15 mm, 500 mm long"
+   ],
+   "cap": [
+    "End cap",
+    "CPVC, solvent cemented"
+   ],
+   "tip": [
+    "Probe tip",
+    "printed, glued on"
+   ]
+  }
+ }
+}
