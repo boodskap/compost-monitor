@@ -4,6 +4,10 @@ A small solar thermometer for a compost heap or bin that you can print and build
 
 ![The compost monitor in a heap, with the probe in the hot core](docs/images/hero.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired, run on a real board or put in compost yet. Have someone qualified check the design and the wiring before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
@@ -126,9 +130,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. Some probes ha
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#compost-monitor).
 
 This board can replace the wiring above. The radio boards are the same bought ones, simplified in the pictures, and the program does not change. The probe plugs in.
 
